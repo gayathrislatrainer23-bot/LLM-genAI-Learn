@@ -1,10 +1,15 @@
-
+import express from "express";
+import cors from "cors";
 import { GoogleGenAI } from "@google/genai";
 import OpenAI from "openai";
 import dotenv from "dotenv";
 
 dotenv.config();
 
+const app = express();
+
+app.use(cors());
+app.use(express.json());
 // =========================
 // GEMINI
 // =========================
@@ -13,13 +18,64 @@ const ai = new GoogleGenAI({
   apiKey: process.env.GEMINI_API_KEY,
 });
 
-const geminiResponse = await ai.models.generateContent({
-  model: "gemini-3-flash-preview",
-  contents: "Explain JavaScript closures in simple terms",
+// const geminiResponse = await ai.models.generateContent({
+//   model: "gemini-3-flash-preview",
+//   contents: "Explain JavaScript closures in simple terms",
+// });
+
+// console.log("----- GEMINI RESPONSE -----");
+// console.log(geminiResponse.text);
+
+
+app.post('/chat', async(req,res)=>{
+            const    { message} = req.body
+try{
+
+  const geminiRes= await ai.models.generateContent({
+      model: "gemini-3-flash-preview",
+      contents: message,
+    })
+    console.log(geminiRes)
+    res.status(201).json({
+      message : geminiRes.text
+    })
+}catch(err){
+console.error(err);
+
+    res.status(500).json({
+      message: "AI request failed",
+    });
+}
+}
+)
+
+
+app.listen(5000, () => {
+  console.log("Server running on port 5000");
 });
 
-console.log("----- GEMINI RESPONSE -----");
-console.log(geminiResponse.text);
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 // =========================
