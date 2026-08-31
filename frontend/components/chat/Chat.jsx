@@ -27,7 +27,7 @@ function Chat() {
 
     try {
       const response = await fetch(
-        "http://localhost:5000/chat",
+        "http://localhost:5000/api/chat/stream",
         {
           method: "POST",
           headers: {
