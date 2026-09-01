@@ -20,9 +20,9 @@ export async function chatController(req, res, next) {
     next(err); // pass to centralized error handler
   }
 }
-import SSE from "express-sse";
+// import SSE from "express-sse";
 
-const sse = new SSE();
+// const sse = new SSE();
 
 export async function chatStreamController(req, res, next) {
   try {

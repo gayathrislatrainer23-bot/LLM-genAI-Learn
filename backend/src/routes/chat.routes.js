@@ -7,3 +7,4 @@ router.post("/chat", chatController);
 router.post("/chats/stream", chatStreamController);
 
 export default router;
+
